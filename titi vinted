@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TITI VINTED - Pour Tous - Yaoundé</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f8f5ff;padding-bottom:80px}
+.top{background:#4A0072;color:#fff;padding:12px;position:sticky;top:0;z-index:10}
+.top b{font-size:24px}.top b span{color:#E0AAFF}
+.top p{margin:2px 0 0;font-size:12px;color:#E0AAFF}
+.search{background:#fff;padding:10px;display:flex;gap:8px;position:sticky;top:62px;z-index:10}
+.search input{flex:1;padding:11px;border-radius:20px;border:1px solid #ddd}
+.search button{padding:11px 14px;border:none;background:#7B2CBF;color:#fff;border-radius:20px;font-weight:900}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#fff}
+.cats div{white-space:nowrap;padding:8px 14px;background:#eee;border-radius:20px;font-size:13px}
+.cats div.on{background:#7B2CBF;color:#fff}
+.banner{background:#F3E8FF;margin:10px;border-radius:12px;padding:14px;border:2px solid #7B2CBF}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 10px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card img{width:100%;height:170px;object-fit:cover}
+.card .i{padding:10px}.card b{font-size:13px;display:block;line-height:1.3;height:34px;overflow:hidden}
+.prix{color:#7B2CBF;font-weight:900;font-size:17px}.taille{font-size:11px;color:#888}
+.card button{width:100%;padding:9px;border:none;border-radius:8px;background:#4A0072;color:#fff;font-weight:800;margin-top:6px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #ddd}
+.nav div{text-align:center;font-size:12px}.nav div.on{color:#7B2CBF;font-weight:900}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.75);display:none;padding:15px;overflow:auto;z-index:50}
+.pop{background:#fff;border-radius:16px;padding:18px;max-width:430px;margin:20px auto}
+.pop img{width:100%;height:260px;object-fit:cover;border-radius:12px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0;font-size:15px}
+button{width:100%;padding:13px;border:none;border-radius:12px;font-weight:900;margin-top:8px}
+.v{background:#00c853;color:#fff}.n{background:#4A0072;color:#fff}.r{background:#7B2CBF;color:#fff}.w{background:#25D366;color:#fff}
+.preview{width:100%;height:180px;object-fit:cover;border-radius:12px;display:none;margin-top:8px}
+.badge{font-size:11px;background:#F3E8FF;color:#7B2CBF;padding:3px 8px;border-radius:10px;font-weight:900}
+</style>
+</head>
+<body>
+
+<div class="top"><b>TITI<span>VINTED</span> 💜</b><p>📍 Yaoundé 🇨🇲 - Pour Tous - Homme • Femme • Enfant - 2ème main de qualité</p></div>
+
+<div id="pAccueil">
+<div class="search"><input id="rech" placeholder="🔍 Robe, jean, chemise, basket, sac..." oninput="afficher()"><button onclick="afficher()">Go</button></div>
+<div class="cats">
+<div class="on" onclick="cat('tout',this)">🏠 Tous</div>
+<div onclick="cat('femme',this)">👗 Femme</div>
+<div onclick="cat('homme',this)">👔 Homme</div>
+<div onclick="cat('enfant',this)">👶 Enfant</div>
+<div onclick="cat('chauss',this)">👟 Chaussures</div>
+<div onclick="cat('sac',this)">👜 Sacs & Accessoires</div>
+</div>
+<div class="banner"><b>💜 Vends ce que tu ne portes plus !</b><br><span style="font-size:13px">Homme, Femme, Enfant - Prends une photo, mets ton prix, on s'occupe du reste. Tu reçois 90%, Titi prend 10%.</span></div>
+<div class="grid" id="grid"></div>
+<div style="padding:10px"><div style="background:#fff;border-radius:12px;padding:14px;text-align:center;font-size:13px"><b>💡 Comment ça marche pour tous ?</b><br>1. Tu publies ton article<br>2. L'acheteur paye par Orange Money à Titi<br>3. Titi donne l'argent au vendeur - 10%</div></div>
+</div>
+
+<div id="pVendre" style="display:none;padding:12px">
+<h2>📸 VENDRE MON ARTICLE</h2>
+<div style="background:#fff;border-radius:14px;padding:16px">
+<label>📸 Photo de ton article</label>
+<button class="n" onclick="document.getElementById('photo').click()">🖼️ GALERIE / CAMÉRA</button>
+<input type="file" id="photo" accept="image/*" style="display:none" onchange="prev(this)">
+<img id="prevImg" class="preview"><p id="msgPhoto" style="text-align:center;color:#00c853;font-weight:800"></p>
+<label>Qu'est-ce que c'est ?</label><input id="titre" placeholder="Ex: Chemise homme blanche - Veste femme - Jean enfant">
+<label>Pour qui ?</label><select id="categorie"><option value="femme">👗 Femme</option><option value="homme">👔 Homme</option><option value="enfant">👶 Enfant / Bébé</option><option value="chauss">👟 Chaussures (Tous)</option><option value="sac">👜 Sac / Accessoire (Tous)</option></select>
+<label>Taille</label><select id="taille"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>36</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option><option>0-6 mois</option><option>6-12 mois</option><option>2 ans</option><option>4 ans</option><option>6 ans</option><option>8 ans</option><option>10 ans</option><option>Unique</option></select>
+<label>Prix en FCFA</label><input id="prix" type="number" placeholder="Ex: 6000">
+<label>Ton prénom</label><input id="vendeur" placeholder="Ex: Samira, Kevin, Grace...">
+<label>Ton WhatsApp</label><input id="telV" placeholder="Ex: 690000000">
+<label>Quartier</label><select id="quartier"><option>Mokolo</option><option>Mvog-Mbi</option><option>Odza</option><option>Nlongkak</option><option>Biyem-Assi</option><option>Ngousso</option><option>Essos</option><option>Autre</option></select>
+<label>État</label><select id="etat"><option>Neuf - Avec étiquette</option><option>Très bon état - Porté 1-2 fois</option><option>Bon état</option></select>
+<button class="v" onclick="publier()">✅ PUBLIER - GRATUIT</button>
+<p style="font-size:12px;color:#888;text-align:center">Tu recevras 90% du prix. Titi prend 10% pour le service.</p>
+</div>
+</div>
+
+<div id="pCompte" style="display:none;padding:12px">
+<h2>👤 Mon Compte</h2>
+<div style="background:#fff;border-radius:14px;padding:16px">
+<p><b>TITI VINTED - Yaoundé 💜</b><br><span style="font-size:13px">Pour Tous - Homme, Femme, Enfant</span></p>
+<button class="w" onclick="wa('237641621893','Salut Titi ! Je viens de TITI VINTED')">💬 WHATSAPP TITI - 641621893</button>
+<p style="font-size:13px;color:#555;margin-top:12px">💜 Orange Money Titi : <b>641621893</b><br>Pour acheter, tu payes à Titi. Titi paye le vendeur.</p>
+<div style="background:#F3E8FF;padding:12px;border-radius:12px;margin-top:10px"><p style="font-size:13px;color:#7B2CBF">🔐 Zone Patron</p><input id="code" type="password" placeholder="Code Patron"><button class="n" onclick="patron()">OUVRIR</button><p style="font-size:12px;color:#888">Code : 6416</p></div>
+</div>
+</div>
+
+<div id="pCommandes" style="display:none;padding:12px"><h2>🔐 COMMANDES PATRON</h2><div id="cmdList"></div><p>Gains Titi (10%) : <b id="gains">0</b> FCFA</p><button class="n" onclick="page('Accueil',document.querySelectorAll('.nav div')[0])">FERMER</button></div>
+
+<div class="nav"><div class="on" onclick="page('Accueil',this)">🏠<br>Accueil</div><div onclick="page('Vendre',this)">➕<br>Vendre</div><div onclick="page('Compte',this)">👤<br>Compte</div></div>
+
+<div class="modal" id="mDetail"><div class="pop"><div id="detail"></div><button class="n" onclick="fermer()">Fermer</button></div></div>
+<div class="modal" id="mPay"><div class="pop"><div id="pay"></div></div></div>
+
+<script>
+function wa(n,m){window.location.href="https://api.whatsapp.com/send?phone="+n+"&text="+encodeURIComponent(m)}
+var NUM="237641621893";
+var DEPART=[
+{titre:"Robe Zara fleurie - Portée 1 fois",cat:"femme",prix:6000,taille:"M",ville:"Mokolo",tel:"690111111",desc:"Robe Zara, très bon état. Portée 1 fois.",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600",vendeur:"Samira",etat:"Très bon état"},
+{titre:"Chemise homme blanche - Neuve",cat:"homme",prix:4000,taille:"L",ville:"Nlongkak",tel:"690666666",desc:"Chemise blanche homme, jamais portée. Avec étiquette.",img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600",vendeur:"Junior",etat:"Neuf - Avec étiquette"},
+{titre:"Jean Levis 501 - Taille haute",cat:"femme",prix:8000,taille:"38",ville:"Mvog-Mbi",tel:"690222222",desc:"Jean Levis original, taille haute. Impeccable.",img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600",vendeur:"Aïcha",etat:"Très bon état"},
+{titre:"Veste homme - Noir - Taille M",cat:"homme",prix:12000,taille:"M",ville:"Odza",tel:"690777777",desc:"Veste homme noire, très chic. Pour sortie / travail.",img:"https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600",vendeur:"Kevin",etat:"Très bon état"},
+{titre:"Nike Air Force 1 Blanche - 41",cat:"chauss",prix:15000,taille:"41",ville:"Odza",tel:"690333333",desc:"Nike AF1 blanche, portée 2 fois. Comme neuve. Unisexe.",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",vendeur:"Larissa",etat:"Très bon état"},
+{titre:"Sac à main cuir - Noir",cat:"sac",prix:9000,taille:"Unique",ville:"Biyem-Assi",tel:"690444444",desc:"Sac cuir noir, très chic. Avec bandoulière.",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600",vendeur:"Léa",etat:"Bon état"},
+{titre:"Ensemble bébé 0-6 mois - 3 pièces",cat:"enfant",prix:5000,taille:"0-6 mois",ville:"Ngousso",tel:"690555555",desc:"Ensemble bébé, lavé, propre. 3 pièces.",img:"https://images.unsplash.com/photo-1522771930-78848d9293e8?w=600",vendeur:"Maman Grace",etat:"Très bon état"},
+{titre:"Jean enfant 6 ans - Bleu",cat:"enfant",prix:3500,taille:"6 ans",ville:"Essos",tel:"690888888",desc:"Jean enfant 6 ans, très bon état.",img:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=600",vendeur:"Maman Grace",etat:"Bon état"}
+];
+var annonces=JSON.parse(localStorage.getItem("titi_vinted2")||'[]');
+if(annonces.length==0){annonces=DEPART;localStorage.setItem("titi_vinted2",JSON.stringify(annonces))}
+var commandes=JSON.parse(localStorage.getItem("titi_vinted2_cmd")||'[]');
+var gains=parseInt(localStorage.getItem("titi_vinted2_gains")||"0");
+var filtre="tout";var photoTemp="";
+function save(){localStorage.setItem("titi_vinted2",JSON.stringify(annonces));localStorage.setItem("titi_vinted2_cmd",JSON.stringify(commandes));localStorage.setItem("titi_vinted2_gains",gains);maj()}
+function maj(){document.getElementById("gains").innerHTML=gains;var h="";for(var i=commandes.length-1;i>=0;i--){var c=commandes[i];h+='<div style="background:#fff;border-radius:12px;padding:12px;margin:8px 0"><b>'+c.titre+' - '+c.total+' FCFA</b><br>👤 '+c.nom+' - '+c.tel+'<br>Statut: <b>'+c.statut+'</b><br>'+(c.statut=="En attente"?'<button class="r" onclick="valider('+i+')">✅ J\'AI REÇU - +'+c.frais+' FCFA</button>':'<p style="color:#00c853">✅ Payé</p>')+'</div>'}document.getElementById("cmdList").innerHTML=h||"Aucune commande."}
+function afficher(){var q=document.getElementById("rech").value.toLowerCase();var h="";for(var i=0;i<annonces.length;i++){var a=annonces[i];if(filtre!="tout"&&a.cat!=filtre)continue;if(q&&a.titre.toLowerCase().indexOf(q)==-1)continue;h+='<div class="card"><img src="'+a.img+'"><div class="i"><span class="badge">'+(a.cat=="femme"?"👗 Femme":a.cat=="homme"?"👔 Homme":a.cat=="enfant"?"👶 Enfant":a.cat=="chauss"?"👟 Chaussures":"👜 Accessoire")+'</span><b>'+a.titre+'</b><div class="prix">'+a.prix.toLocaleString()+' FCFA</div><div class="taille">Taille : '+a.taille+' • 📍 '+a.ville+' • 👤 '+a.vendeur+'</div><button onclick="voir('+i+')">VOIR</button></div></div>'}document.getElementById("grid").innerHTML=h||"Aucun article."}
+function cat(c,el){filtre=c;var n=document.querySelectorAll(".cats div");for(var i=0;i<n.length;i++)n[i].classList.remove("on");el.classList.add("on");afficher()}
+function page(n,el){["Accueil","Vendre","Compte","Commandes"].forEach(function(p){document.getElementById("p"+p).style.display="none"});document.getElementById("p"+n).style.display="block";if(el){var nav=document.querySelectorAll(".nav div");for(var i=0;i<nav.length;i++)nav[i].classList.remove("on");el.classList.add("on")}}
+function patron(){if(document.getElementById("code").value=="6416"){alert("Bienvenue Patron !");page("Commandes",null);maj()}else alert("Mauvais code")}
+function prev(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){photoTemp=e.target.result;var im=document.getElementById("prevImg");im.src=photoTemp;im.style.display="block";document.getElementById("msgPhoto").innerHTML="✅ Photo prête !"};r.readAsDataURL(f)}
+function voir(i){var a=annonces[i];var frais=Math.floor(a.prix*0.10);var total=a.prix+frais;document.getElementById("detail").innerHTML='<img src="'+a.img+'"><h2>'+a.titre+'</h2><p><b style="font-size:22px;color:#7B2CBF">'+a.prix.toLocaleString()+' FCFA</b></p><p>📏 Taille : <b>'+a.taille+'</b><br>📍 '+a.ville+'<br>👤 Vendeur : '+a.vendeur+'<br>⭐ État : '+a.etat+'</p><p>'+a.desc+'</p><p style="background:#F3E8FF;padding:10px;border-radius:10px">Frais Titi (10%) : '+frais+' FCFA<br><b>Total à payer : '+total+' FCFA</b></p><button class="r" onclick="payer('+i+')">💜 PAYER PAR ORANGE MONEY</button>';document.getElementById("mDetail").style.display="block"}
+function fermer(){document.getElementById("mDetail").style.display="none";document.getElementById("mPay").style.display="none"}
+function payer(i){var a=annonces[i];var frais=Math.floor(a.prix*0.10);var total=a.prix+frais;document.getElementById("mDetail").style.display="none";document.getElementById("pay").innerHTML='<h2 style="text-align:center">💜 ORANGE MONEY</h2><p style="text-align:center"><b>'+a.titre+'</b><br>Total : <b style="font-size:20px;color:#7B2CBF">'+total+' FCFA</b></p><div style="background:#F3E8FF;border:2px solid #7B2CBF;border-radius:12px;padding:14px;text-align:center"><div>ENVOIE À :</div><div style="font-size:26px;font-weight:900;color:#7B2CBF">641 62 18 93</div><div>TITI - TITI VINTED</div></div><p style="background:#f5f5f5;padding:10px;border-radius:10px">#150# → Transfert → <b>'+total+' FCFA</b> → <b>641621893</b></p><input id="nomA" placeholder="Ton nom"><input id="telA" placeholder="Ton numéro"><input id="codeT" placeholder="Code OM"><button class="w" onclick="confirmer('+i+')">✅ J\'AI PAYÉ - WHATSAPP TITI</button><button class="n" onclick="fermer()">Fermer</button>';document.getElementById("mPay").style.display="block"}
+function confirmer(i){var a=annonces[i];var nom=document.getElementById("nomA").value,tel=document.getElementById("telA").value,code=document.getElementById("codeT").value;if(!nom||!tel){alert("Mets ton nom + numéro !");return}var frais=Math.floor(a.prix*0.10);var total=a.prix+frais;commandes.push({titre:a.titre,prix:a.prix,frais:frais,total:total,nom:nom,tel:tel,code:code,vendeur:a.vendeur,statut:"En attente"});save();fermer();wa(NUM,"🔔 COMMANDE TITI VINTED 🔔\n\nArticle : "+a.titre+"\nTaille : "+a.taille+"\nJ'ai payé : "+total+" FCFA à 641621893\nMoi : "+nom+"\nMon numéro : "+tel+"\nCode OM : "+(code||"Pas de code")+"\nVendeur : "+a.vendeur)}
+function valider(i){var c=commandes[i];gains+=c.frais;c.statut="Payé ✅";save();alert("✅ Tu as reçu "+c.total+" ! Tu gardes "+c.frais)}
+function publier(){var t=document.getElementById("titre").value,p=parseInt(document.getElementById("prix").value||0);if(!t||!p){alert("Mets le titre + le prix !");return}if(!photoTemp){alert("📸 Mets une photo !");return}var nv=document.getElementById("vendeur").value;if(!nv){alert("Mets ton prénom !");return}annonces.unshift({titre:t,cat:document.getElementById("categorie").value,prix:p,taille:document.getElementById("taille").value,ville:document.getElementById("quartier").value,tel:document.getElementById("telV").value,desc:document.getElementById("etat").value,img:photoTemp,vendeur:nv,etat:document.getElementById("etat").value});photoTemp="";document.getElementById("prevImg").style.display="none";save();afficher();alert("✅ Ton article est en ligne sur TITI VINTED !");page("Accueil",document.querySelectorAll(".nav div")[0])}
+afficher();maj();
+</script>
+</body>
+</html>
